@@ -1,26 +1,28 @@
 # Online Doc Export
 
-Export paginated Tencent Docs documents into one PNG per page and a merged PDF.
+简体中文 | [English](README_EN.md)
 
-This project is also packaged as a Codex skill under `skills/online-doc-export/`.
-The skill directory is self-contained, so users can copy only that folder into
-their local Codex skills directory when they do not need the full repository.
+将腾讯文档中的分页文档导出为逐页 PNG 图片，并合并生成一个 PDF 文件。
 
-## Features
+本项目同时以 Codex Skill 的形式发布在 `skills/online-doc-export/` 目录中。
+该 Skill 目录可以独立使用；如果不需要完整项目，可以只将这个目录复制到
+本地 Codex Skills 目录。
 
-- Saves Tencent Docs login state from a headed Chrome session.
-- Reuses the saved login state for headless exports.
-- Captures document page elements instead of the whole browser viewport.
-- Writes screenshots, metadata, and PDF files under `output/<doc-id>/`.
-- Validates that detected pages, screenshot count, and PDF page count match.
+## 功能特性
 
-## Requirements
+- 通过有界面的 Chrome 会话登录腾讯文档并保存登录状态。
+- 在无头浏览器导出时复用已保存的登录状态。
+- 仅截取文档页面元素，不包含浏览器窗口、目录栏或工具栏。
+- 将截图、元数据和 PDF 保存到 `output/<doc-id>/`。
+- 校验识别到的页面数、截图数量和 PDF 页数是否一致。
 
-- Node.js 20 or newer
-- Python 3.10 or newer
+## 环境要求
+
+- Node.js 20 或更高版本
+- Python 3.10 或更高版本
 - Google Chrome
 
-Install dependencies:
+安装依赖：
 
 ```bash
 npm install
@@ -28,28 +30,28 @@ python3 -m pip install -r requirements.txt
 npx playwright install
 ```
 
-## Quick Start
+## 快速开始
 
-Set the target document URL:
+设置要导出的腾讯文档地址：
 
 ```bash
 export QQDOCS_URL="https://docs.qq.com/doc/DPLACEHOLDERDOCID"
 ```
 
-Save login state. A Chrome window opens; sign in manually, then return to the
-terminal and press Enter.
+保存登录状态。运行命令后会打开 Chrome 窗口，请手动完成登录，然后返回终端并按
+Enter 键。
 
 ```bash
 npm run auth
 ```
 
-Export screenshots, build the PDF, and validate the result:
+导出逐页截图、生成 PDF 并校验结果：
 
 ```bash
 npm run export
 ```
 
-Outputs are written to:
+输出文件位于：
 
 ```text
 output/
@@ -64,53 +66,53 @@ output/
     capture-metadata.json
 ```
 
-## Commands
+## 命令说明
 
 ```bash
-npm run auth      # open headed Chrome and save output/auth/qqdocs-state.json
-npm run capture   # capture page screenshots with saved auth state
-npm run pdf       # merge screenshots into output/<doc-id>/pdf/qqdocs-export.pdf
-npm run validate  # verify screenshot and PDF page counts
-npm run export    # capture, merge, and validate
+npm run auth      # 打开 Chrome 并将登录状态保存到 output/auth/qqdocs-state.json
+npm run capture   # 使用已保存的登录状态截取文档页面
+npm run pdf       # 将截图合并为 output/<doc-id>/pdf/qqdocs-export.pdf
+npm run validate  # 校验截图数量和 PDF 页数
+npm run export    # 依次执行截图、PDF 合并和结果校验
 ```
 
-## Configuration
+## 配置项
 
-Environment variables:
+可用的环境变量：
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `QQDOCS_URL` | `https://docs.qq.com/doc/DPLACEHOLDERDOCID` | Target Tencent Docs URL. |
-| `QQDOCS_OUTPUT_DIR` | `output/<doc-id>` | Optional custom export directory. |
-| `VIEWPORT_WIDTH` | `1600` | Browser viewport width. |
-| `VIEWPORT_HEIGHT` | `1400` | Browser viewport height. |
-| `DEVICE_SCALE_FACTOR` | `2` | Screenshot scale factor. |
-| `SETTLE_MS` | `1200` | Wait time before each page screenshot. |
+| `QQDOCS_URL` | `https://docs.qq.com/doc/DPLACEHOLDERDOCID` | 要导出的腾讯文档地址。 |
+| `QQDOCS_OUTPUT_DIR` | `output/<doc-id>` | 可选的自定义导出目录。 |
+| `VIEWPORT_WIDTH` | `1600` | 浏览器视口宽度。 |
+| `VIEWPORT_HEIGHT` | `1400` | 浏览器视口高度。 |
+| `DEVICE_SCALE_FACTOR` | `2` | 截图缩放倍数。 |
+| `SETTLE_MS` | `1200` | 截取每页前的等待时间，单位为毫秒。 |
 
-Do not commit real Tencent Docs URLs, exported documents, or saved login state.
-Runtime files under `output/` are ignored by default.
+请勿提交真实的腾讯文档地址、导出的文档或保存的登录状态。运行时生成的
+`output/` 目录默认已被 Git 忽略。
 
-## Codex Skill Installation
+## 安装 Codex Skill
 
-To install only the skill:
+如需只安装 Skill，请运行：
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/online-doc-export"
 cp -R skills/online-doc-export/* "${CODEX_HOME:-$HOME/.codex}/skills/online-doc-export/"
 ```
 
-Then invoke it from Codex with:
+然后在 Codex 中调用：
 
 ```text
-Use $online-doc-export to export this paginated Tencent Docs document.
+使用 $online-doc-export 导出这个分页腾讯文档。
 ```
 
-## Documentation
+## 项目文档
 
-- [Usage](docs/usage.md)
-- [Project structure](docs/project-structure.md)
-- [Troubleshooting](docs/troubleshooting.md)
+- [使用说明](docs/usage.md)
+- [项目结构](docs/project-structure.md)
+- [故障排查](docs/troubleshooting.md)
 
-## License
+## 许可证
 
 MIT
