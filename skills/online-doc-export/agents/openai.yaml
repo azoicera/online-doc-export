@@ -1,0 +1,4 @@
+interface:
+  display_name: "Online Doc Export"
+  short_description: "导出腾讯文档分页截图、合并PDF并整理开源发布包材料"
+  default_prompt: "Use $online-doc-export to export a paginated Tencent Docs document into per-page screenshots and a merged PDF."

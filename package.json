@@ -1,0 +1,28 @@
+{
+  "name": "online-doc-export",
+  "version": "0.1.0",
+  "description": "Export paginated Tencent Docs documents as per-page PNG screenshots and a merged PDF.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "auth": "node scripts/save_qqdocs_auth.js",
+    "capture": "node scripts/capture_qqdocs.js",
+    "pdf": "python3 scripts/images_to_pdf.py",
+    "validate": "python3 scripts/validate_export.py",
+    "export": "npm run capture && npm run pdf && npm run validate"
+  },
+  "keywords": [
+    "tencent-docs",
+    "qqdocs",
+    "playwright",
+    "pdf",
+    "codex-skill"
+  ],
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}

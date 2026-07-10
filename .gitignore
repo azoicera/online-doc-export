@@ -1,0 +1,10 @@
+node_modules/
+.playwright-cli/
+.env
+.DS_Store
+output/
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
